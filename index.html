@@ -42,6 +42,15 @@
             eng1: '#E11D48',
             eng2: '#F59E0B',
             eng3: '#15803D',
+            slpU6: '#E11D48',
+            slp67: '#F59E0B',
+            slp78: '#60A5FA',
+            slp8p: '#1E40AF',
+            out0: '#EAEAEA',
+            out1: '#FEF08A',
+            out2: '#FCD34D',
+            out3: '#F59E0B',
+            out4: '#B45309',
             tealAccent: '#0F766E',
             slateAccent: '#475569',
           }
@@ -302,10 +311,32 @@
           </button>
         </div>
 
-        <!-- 1. Movement -->
+        <!-- 1. Sleep -->
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-ink">1. Movement</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">1. Sleep</span>
+            <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5" data-field="sleep">
+            <button type="button" data-val="<6h" class="seg-btn py-2.5 px-1 border border-line rounded-lg text-center text-xs font-semibold bg-paper text-ink tabular-nums">
+              &lt;6h
+            </button>
+            <button type="button" data-val="6-7h" class="seg-btn py-2.5 px-1 border border-line rounded-lg text-center text-xs font-semibold bg-paper text-ink tabular-nums">
+              6–7h
+            </button>
+            <button type="button" data-val="7-8h" class="seg-btn py-2.5 px-1 border border-line rounded-lg text-center text-xs font-semibold bg-paper text-ink tabular-nums">
+              7–8h
+            </button>
+            <button type="button" data-val="8h+" class="seg-btn py-2.5 px-1 border border-line rounded-lg text-center text-xs font-semibold bg-paper text-ink tabular-nums">
+              8h+
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Movement -->
+        <div class="border border-line rounded-xl p-3.5 bg-paper">
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">2. Movement</span>
             <span class="text-[11px] font-medium text-muted tabular-nums">0 / 1 / 2</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="movement">
@@ -324,10 +355,35 @@
           </div>
         </div>
 
-        <!-- 2. Place of Work -->
+        <!-- 3. Outdoors / Daylight -->
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-ink">2. Place of Work</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">3. Outdoors / Daylight</span>
+            <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5" data-field="outdoors">
+            <button type="button" data-val="Indoors" class="seg-btn py-2.5 px-0.5 border border-line rounded-lg text-center text-[11px] sm:text-xs font-semibold bg-paper text-ink tabular-nums whitespace-nowrap">
+              Indoors
+            </button>
+            <button type="button" data-val="<15m" class="seg-btn py-2.5 px-0.5 border border-line rounded-lg text-center text-[11px] sm:text-xs font-semibold bg-paper text-ink tabular-nums whitespace-nowrap">
+              &lt; 15m
+            </button>
+            <button type="button" data-val="<30m" class="seg-btn py-2.5 px-0.5 border border-line rounded-lg text-center text-[11px] sm:text-xs font-semibold bg-paper text-ink tabular-nums whitespace-nowrap">
+              &lt; 30m
+            </button>
+            <button type="button" data-val="<2h" class="seg-btn py-2.5 px-0.5 border border-line rounded-lg text-center text-[11px] sm:text-xs font-semibold bg-paper text-ink tabular-nums whitespace-nowrap">
+              &lt; 2h
+            </button>
+            <button type="button" data-val="2h+" class="seg-btn py-2.5 px-0.5 border border-line rounded-lg text-center text-[11px] sm:text-xs font-semibold bg-paper text-ink tabular-nums whitespace-nowrap">
+              2h+
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Place of Work -->
+        <div class="border border-line rounded-xl p-3.5 bg-paper">
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">4. Place of Work</span>
             <span class="text-[11px] font-medium text-muted">Auto-defaults</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="place">
@@ -343,10 +399,10 @@
           </div>
         </div>
 
-        <!-- 3. Commute Mode -->
+        <!-- 5. Commute Mode -->
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-ink">3. Commute Mode</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">5. Commute Mode</span>
             <span class="text-[11px] font-medium text-muted">Mode</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="commute">
@@ -362,10 +418,10 @@
           </div>
         </div>
 
-        <!-- 4. Work Load -->
+        <!-- 6. Work Load -->
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-ink">4. Work Load</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">6. Work Load</span>
             <span class="text-[11px] font-medium text-muted">Bucket or Exact Hrs</span>
           </div>
           <div class="grid grid-cols-5 gap-1.5" data-field="work_bucket">
@@ -405,10 +461,10 @@
           </div>
         </div>
 
-        <!-- 5. Mood & Energy -->
+        <!-- 7. Mood & Energy -->
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-ink">5. Mood &amp; Energy</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">7. Mood &amp; Energy</span>
             <span class="text-[11px] font-medium text-muted tabular-nums">1 / 2 / 3</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="energy">
@@ -526,6 +582,35 @@
             <div id="heatmapWorkLoad" class="grid grid-flow-col gap-1 overflow-x-auto no-scrollbar pb-1"></div>
           </div>
 
+          <!-- Sleep Heatmap -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5 flex-wrap gap-1">
+              <span class="text-[11px] font-semibold text-ink">Sleep</span>
+              <span class="text-[10px] text-muted inline-flex items-center gap-1.5 tabular-nums">
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-slpU6"></i>&lt;6h
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-slp67"></i>6–7
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-slp78"></i>7–8
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-slp8p"></i>8+
+              </span>
+            </div>
+            <div id="heatmapSleep" class="grid grid-flow-col gap-1 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <!-- Outdoors Heatmap -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5 flex-wrap gap-1">
+              <span class="text-[11px] font-semibold text-ink">Outdoors / Daylight</span>
+              <span class="text-[10px] text-muted inline-flex items-center gap-1.5 tabular-nums">
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-out0"></i>In
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-out1"></i>&lt;15m
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-out2"></i>&lt;30m
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-out3"></i>&lt;2h
+                <i class="inline-block w-2.5 h-2.5 border border-line bg-out4"></i>2h+
+              </span>
+            </div>
+            <div id="heatmapOutdoors" class="grid grid-flow-col gap-1 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
           <!-- Mood & Energy Pixels -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
@@ -543,6 +628,20 @@
         <!-- Horizontal Correlation Bar Charts -->
         <div class="border border-line rounded-xl p-3.5 bg-paper space-y-4">
           <h2 class="text-xs font-bold uppercase tracking-wider text-ink">Correlations</h2>
+
+          <div>
+            <div class="text-[11px] font-semibold text-muted mb-2">Avg Energy by Sleep (1–3)</div>
+            <div id="chartEnergySleep" class="space-y-2"></div>
+          </div>
+
+          <hr class="border-t border-line" />
+
+          <div>
+            <div class="text-[11px] font-semibold text-muted mb-2">Avg Energy by Outdoors (1–3)</div>
+            <div id="chartEnergyOutdoors" class="space-y-2"></div>
+          </div>
+
+          <hr class="border-t border-line" />
 
           <div>
             <div class="text-[11px] font-semibold text-muted mb-2">Avg Energy by Work Load (1–3)</div>
@@ -696,6 +795,49 @@
         return '9h+';
       }
 
+      const SLEEP_VALUES = ['<6h', '6-7h', '7-8h', '8h+'];
+
+      function normalizeSleep(val) {
+        if (val === null || val === undefined || val === '') return null;
+        const cleaned = String(val).trim().replace(/[–—]/g, '-');
+        return SLEEP_VALUES.includes(cleaned) ? cleaned : null;
+      }
+
+      function formatSleepLabel(val) {
+        const norm = normalizeSleep(val);
+        if (!norm) return '—';
+        if (norm === '6-7h') return '6–7h';
+        if (norm === '7-8h') return '7–8h';
+        return norm;
+      }
+
+      const OUTDOORS_VALUES = ['Indoors', '<15m', '<30m', '<2h', '2h+'];
+
+      function normalizeOutdoors(val) {
+        if (val === null || val === undefined || val === '') return null;
+        if (val === 0 || val === '0') return 'Indoors';
+        if (val === 1 || val === '1') return '<30m';
+        if (val === 2 || val === '2') return '<2h';
+        const cleaned = String(val).trim().replace(/\s+/g, '');
+        if (/^indoors$/i.test(cleaned)) return 'Indoors';
+        const lower = cleaned.toLowerCase();
+        if (lower === '<15m') return '<15m';
+        if (lower === '<30m') return '<30m';
+        if (lower === '<2h') return '<2h';
+        if (lower === '2h+') return '2h+';
+        return null;
+      }
+
+      function formatOutdoorsLabel(val) {
+        const norm = normalizeOutdoors(val);
+        if (norm === 'Indoors') return 'Indoors';
+        if (norm === '<15m') return '< 15m';
+        if (norm === '<30m') return '< 30m';
+        if (norm === '<2h') return '< 2h';
+        if (norm === '2h+') return '2h+';
+        return '—';
+      }
+
       // ==================== UI HELPERS ====================
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -779,6 +921,8 @@
             commute: null,
             work_bucket: null,
             work_hours: null,
+            sleep: null,
+            outdoors: null,
             energy: null,
             updatedAt: new Date().toISOString()
           };
@@ -1228,15 +1372,24 @@
 
         document.querySelectorAll('[data-field]').forEach((group) => {
           const field = group.getAttribute('data-field');
-          const curVal = e[field] !== undefined && e[field] !== null ? String(e[field]) : null;
+          let curVal = null;
+          if (field === 'sleep') {
+            curVal = normalizeSleep(e.sleep);
+          } else if (field === 'outdoors') {
+            curVal = normalizeOutdoors(e.outdoors);
+          } else if (e[field] !== undefined && e[field] !== null) {
+            curVal = String(e[field]);
+          }
 
           group.querySelectorAll('button[data-val]').forEach((btn) => {
             const val = btn.getAttribute('data-val');
             const selected = curVal === val;
 
             // Reset base classes
-            if (field === 'work_bucket') {
+            if (field === 'work_bucket' || field === 'sleep') {
               btn.className = 'seg-btn py-2.5 px-1 border rounded-lg text-center text-xs font-semibold tabular-nums';
+            } else if (field === 'outdoors') {
+              btn.className = 'seg-btn py-2.5 px-0.5 border rounded-lg text-center text-[11px] sm:text-xs font-semibold tabular-nums whitespace-nowrap';
             } else if (field === 'place' || field === 'commute') {
               btn.className = 'seg-btn py-2.5 px-2 border rounded-lg text-center text-xs font-semibold';
             } else {
@@ -1245,7 +1398,18 @@
 
             if (selected) {
               btn.classList.add('border-ink');
-              if (field === 'movement') {
+              if (field === 'sleep') {
+                if (val === '<6h') btn.classList.add('bg-slpU6', 'text-paper');
+                if (val === '6-7h') btn.classList.add('bg-slp67', 'text-ink');
+                if (val === '7-8h') btn.classList.add('bg-slp78', 'text-ink');
+                if (val === '8h+') btn.classList.add('bg-slp8p', 'text-paper');
+              } else if (field === 'outdoors') {
+                if (val === 'Indoors') btn.classList.add('bg-out0', 'text-ink');
+                if (val === '<15m') btn.classList.add('bg-out1', 'text-ink');
+                if (val === '<30m') btn.classList.add('bg-out2', 'text-ink');
+                if (val === '<2h') btn.classList.add('bg-out3', 'text-ink');
+                if (val === '2h+') btn.classList.add('bg-out4', 'text-paper');
+              } else if (field === 'movement') {
                 if (val === '0') btn.classList.add('bg-mov0', 'text-ink');
                 if (val === '1') btn.classList.add('bg-mov1', 'text-ink');
                 if (val === '2') btn.classList.add('bg-mov2', 'text-paper');
@@ -1293,8 +1457,21 @@
         if (e.work_hours !== null && e.work_hours !== undefined && e.work_hours !== '') {
           w = `${w}(${e.work_hours}h)`;
         }
+        const slp = normalizeSleep(e.sleep);
+        const out = normalizeOutdoors(e.outdoors);
         const en = e.energy ?? '—';
-        dailySummaryText.textContent = `${currentDate} | Move:${m} | Place:${p} | Commute:${c} | Work:${w} | Energy:${en}`;
+
+        const summaryParts = [
+          currentDate,
+          `Move:${m}`,
+          `Place:${p}`,
+          `Commute:${c}`,
+          `Work:${w}`
+        ];
+        if (slp !== null) summaryParts.push(`Sleep:${formatSleepLabel(slp)}`);
+        if (out !== null) summaryParts.push(`Outdoors:${formatOutdoorsLabel(out)}`);
+        summaryParts.push(`Energy:${en}`);
+        dailySummaryText.textContent = summaryParts.join(' | ');
       }
 
       document.querySelectorAll('[data-field]').forEach((group) => {
@@ -1305,7 +1482,13 @@
             const entry = getOrCreateEntry(currentDate);
             const val = (field === 'movement' || field === 'energy') ? Number(rawVal) : rawVal;
 
-            entry[field] = val;
+            if (field === 'sleep') {
+              entry.sleep = normalizeSleep(entry.sleep) === val ? null : val;
+            } else if (field === 'outdoors') {
+              entry.outdoors = normalizeOutdoors(entry.outdoors) === val ? null : val;
+            } else {
+              entry[field] = val;
+            }
 
             // Smart auto-defaults for Place of Work
             if (field === 'place') {
@@ -1399,6 +1582,8 @@
 
         const energyByWork = { 'Off': [], '≤7h': [], '7–8h': [], '8–9h': [], '9h+': [] };
         const energyByCommute = { Bike: [], Transit: [], None: [] };
+        const energyBySleep = { '<6h': [], '6-7h': [], '7-8h': [], '8h+': [] };
+        const energyByOutdoors = { 'Indoors': [], '<15m': [], '<30m': [], '<2h': [], '2h+': [] };
         const over8ByPlace = { Home: { total: 0, over8: 0 }, Office: { total: 0, over8: 0 } };
 
         list.forEach((e) => {
@@ -1425,11 +1610,21 @@
             exactHrsN++;
           }
 
-          if (typeof e.energy === 'number') {
+          if (typeof e.energy === 'number' && !isNaN(e.energy)) {
             energySum += e.energy;
             energyN++;
             if (e.work_bucket && energyByWork[e.work_bucket]) energyByWork[e.work_bucket].push(e.energy);
             if (e.commute && energyByCommute[e.commute]) energyByCommute[e.commute].push(e.energy);
+
+            const normSleep = normalizeSleep(e.sleep);
+            if (normSleep !== null && energyBySleep[normSleep]) {
+              energyBySleep[normSleep].push(e.energy);
+            }
+
+            const normOutdoors = normalizeOutdoors(e.outdoors);
+            if (normOutdoors !== null && energyByOutdoors[normOutdoors]) {
+              energyByOutdoors[normOutdoors].push(e.energy);
+            }
           }
 
           if ((e.place === 'Home' || e.place === 'Office') && isWorkday) {
@@ -1497,9 +1692,26 @@
         // Heatmaps (16 weeks = 112 days)
         renderMovementHeatmap('heatmapMovement', 112);
         renderWorkLoadHeatmap('heatmapWorkLoad', 112);
+        renderSleepHeatmap('heatmapSleep', 112);
+        renderOutdoorsHeatmap('heatmapOutdoors', 112);
         renderEnergyPixels('heatmapEnergy', 30);
 
         // Correlations
+        renderHorizBarChart('chartEnergySleep', [
+          { label: '<6h', avg: avg(energyBySleep['<6h']), n: energyBySleep['<6h'].length, max: 3, color: 'bg-slpU6' },
+          { label: '6–7h', avg: avg(energyBySleep['6-7h']), n: energyBySleep['6-7h'].length, max: 3, color: 'bg-slp67' },
+          { label: '7–8h', avg: avg(energyBySleep['7-8h']), n: energyBySleep['7-8h'].length, max: 3, color: 'bg-slp78' },
+          { label: '8h+', avg: avg(energyBySleep['8h+']), n: energyBySleep['8h+'].length, max: 3, color: 'bg-slp8p' }
+        ]);
+
+        renderHorizBarChart('chartEnergyOutdoors', [
+          { label: 'Indoors', avg: avg(energyByOutdoors['Indoors']), n: energyByOutdoors['Indoors'].length, max: 3, color: 'bg-out0' },
+          { label: '< 15m', avg: avg(energyByOutdoors['<15m']), n: energyByOutdoors['<15m'].length, max: 3, color: 'bg-out1' },
+          { label: '< 30m', avg: avg(energyByOutdoors['<30m']), n: energyByOutdoors['<30m'].length, max: 3, color: 'bg-out2' },
+          { label: '< 2h', avg: avg(energyByOutdoors['<2h']), n: energyByOutdoors['<2h'].length, max: 3, color: 'bg-out3' },
+          { label: '2h+', avg: avg(energyByOutdoors['2h+']), n: energyByOutdoors['2h+'].length, max: 3, color: 'bg-out4' }
+        ]);
+
         renderHorizBarChart('chartEnergyWorkLoad', [
           { label: 'Off', avg: avg(energyByWork['Off']), n: energyByWork['Off'].length, max: 3, color: 'bg-wlOff' },
           { label: '≤7h', avg: avg(energyByWork['≤7h']), n: energyByWork['≤7h'].length, max: 3, color: 'bg-wlU7' },
@@ -1533,17 +1745,24 @@
             const wLabel = e.work_bucket
               ? (e.work_hours !== null && e.work_hours !== undefined ? `${e.work_bucket}(${e.work_hours}h)` : e.work_bucket)
               : '—';
+            const slpVal = normalizeSleep(e.sleep);
+            const slpLabel = slpVal !== null ? formatSleepLabel(slpVal) : '—';
+            const outVal = normalizeOutdoors(e.outdoors);
+            const outLabel = outVal !== null ? outVal : '—';
+
             const row = document.createElement('button');
             row.type = 'button';
-            row.className = 'w-full text-left py-2.5 px-1 flex items-center justify-between gap-2 active:bg-surface';
+            row.className = 'w-full text-left py-2.5 px-1 block active:bg-surface';
             row.innerHTML = `
-              <div class="min-w-0">
+              <div class="flex items-center justify-between gap-2">
                 <div class="text-xs font-bold text-ink tabular-nums">${e.date}</div>
                 <div class="text-[11px] text-muted truncate">${e.place || '—'} · ${e.commute || '—'}</div>
               </div>
-              <div class="flex items-center gap-1 text-[10px] font-semibold tabular-nums shrink-0">
+              <div class="flex flex-wrap items-center gap-1 mt-1.5 text-[10px] font-semibold tabular-nums">
                 <span class="px-1.5 py-0.5 border border-line rounded bg-surface">M:${e.movement ?? '—'}</span>
                 <span class="px-1.5 py-0.5 border border-line rounded bg-surface">W:${wLabel}</span>
+                <span class="px-1.5 py-0.5 border border-line rounded bg-surface">Slp:${slpLabel}</span>
+                <span class="px-1.5 py-0.5 border border-line rounded bg-surface">Out:${outLabel}</span>
                 <span class="px-1.5 py-0.5 border border-line rounded bg-surface">E:${e.energy ?? '—'}</span>
               </div>
             `;
@@ -1678,6 +1897,69 @@
         container.scrollLeft = container.scrollWidth;
       }
 
+      function renderSleepHeatmap(id, daysCount) {
+        const container = document.getElementById(id);
+        const tooltip = document.getElementById('heatmapTooltip');
+        container.innerHTML = '';
+        container.style.gridTemplateRows = 'repeat(7, minmax(0, 1fr))';
+        const today = getLocalISODate(new Date());
+
+        for (let i = daysCount - 1; i >= 0; i--) {
+          const iso = shiftDate(today, -i);
+          const e = entries[iso];
+          const val = e ? normalizeSleep(e.sleep) : null;
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          const tip = `${iso} · Sleep: ${val !== null ? formatSleepLabel(val) : '—'}`;
+          cell.title = tip;
+          cell.className = 'w-4 h-4 border rounded-[2px]';
+
+          if (val === '<6h') cell.classList.add('bg-slpU6', 'border-slpU6');
+          else if (val === '6-7h') cell.classList.add('bg-slp67', 'border-slp67');
+          else if (val === '7-8h') cell.classList.add('bg-slp78', 'border-line');
+          else if (val === '8h+') cell.classList.add('bg-slp8p', 'border-slp8p');
+          else cell.classList.add('bg-paper', 'border-line');
+
+          cell.addEventListener('mouseenter', () => { tooltip.textContent = tip; });
+          cell.addEventListener('click', () => { currentDate = iso; switchTab('log'); });
+          container.appendChild(cell);
+        }
+        container.scrollLeft = container.scrollWidth;
+      }
+
+      function renderOutdoorsHeatmap(id, daysCount) {
+        const container = document.getElementById(id);
+        const tooltip = document.getElementById('heatmapTooltip');
+        container.innerHTML = '';
+        container.style.gridTemplateRows = 'repeat(7, minmax(0, 1fr))';
+        const today = getLocalISODate(new Date());
+
+        for (let i = daysCount - 1; i >= 0; i--) {
+          const iso = shiftDate(today, -i);
+          const e = entries[iso];
+          const val = e ? normalizeOutdoors(e.outdoors) : null;
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          const tip = `${iso} · Outdoors: ${val !== null ? formatOutdoorsLabel(val) : '—'}`;
+          cell.title = tip;
+          cell.className = 'w-4 h-4 border rounded-[2px]';
+
+          if (val === 'Indoors') cell.classList.add('bg-out0', 'border-line');
+          else if (val === '<15m') cell.classList.add('bg-out1', 'border-line');
+          else if (val === '<30m') cell.classList.add('bg-out2', 'border-line');
+          else if (val === '<2h') cell.classList.add('bg-out3', 'border-out3');
+          else if (val === '2h+') cell.classList.add('bg-out4', 'border-out4');
+          else cell.classList.add('bg-paper', 'border-line');
+
+          cell.addEventListener('mouseenter', () => { tooltip.textContent = tip; });
+          cell.addEventListener('click', () => { currentDate = iso; switchTab('log'); });
+          container.appendChild(cell);
+        }
+        container.scrollLeft = container.scrollWidth;
+      }
+
       function renderEnergyPixels(id, daysCount) {
         const container = document.getElementById(id);
         const tooltip = document.getElementById('heatmapTooltip');
@@ -1718,6 +2000,7 @@
 
           let place = 'Home', commute = 'None', movement = 1;
           let work_bucket = '7–8h', work_hours = null, energy = 2;
+          let sleep = '7-8h', outdoors = '<30m';
 
           if (dow === 0 || dow === 6) {
             place = 'Off';
@@ -1725,7 +2008,9 @@
             work_bucket = 'Off';
             work_hours = null;
             movement = i % 3 === 0 ? 2 : 1;
-            energy = i % 4 === 0 ? 2 : 3;
+            sleep = i % 3 === 0 ? '7-8h' : '8h+';
+            outdoors = i % 3 === 0 ? '<2h' : '2h+';
+            energy = (sleep === '8h+' && outdoors === '2h+') ? 3 : 2;
           } else {
             const isOffice = i % 2 === 0;
             place = isOffice ? 'Office' : 'Home';
@@ -1735,14 +2020,39 @@
               const hrs = [7.5, 8.0, 8.5, 6.75, 9.25][i % 5];
               work_bucket = hoursToBucket(hrs);
               work_hours = i % 3 === 0 ? hrs : null;
-              energy = commute === 'Bike' ? 3 : (work_bucket === '9h+' ? 1 : 2);
+
+              if (work_bucket === '9h+') sleep = '<6h';
+              else if (work_bucket === '8–9h') sleep = '6-7h';
+              else if (commute === 'Bike') sleep = '8h+';
+              else sleep = '7-8h';
+
+              if (commute === 'Bike') outdoors = i % 8 === 0 ? '2h+' : '<2h';
+              else if (work_bucket === '9h+') outdoors = 'Indoors';
+              else outdoors = i % 3 === 0 ? '<15m' : '<30m';
+
+              if (sleep === '<6h' || work_bucket === '9h+') energy = 1;
+              else if (commute === 'Bike' || (sleep === '8h+' && (outdoors === '<2h' || outdoors === '2h+'))) energy = 3;
+              else energy = 2;
             } else {
               commute = 'None';
               movement = i % 3 === 0 ? 2 : (i % 2 === 0 ? 1 : 0);
               const hrs = [7.0, 8.25, 9.5, 7.75, 8.75][i % 5];
               work_bucket = hoursToBucket(hrs);
               work_hours = i % 2 === 0 ? hrs : null;
-              energy = (work_bucket === '9h+' || work_bucket === '8–9h') ? 1 : 2;
+
+              if (work_bucket === '9h+') sleep = '<6h';
+              else if (work_bucket === '8–9h') sleep = '6-7h';
+              else if (i % 3 === 0) sleep = '8h+';
+              else sleep = '7-8h';
+
+              if (work_bucket === '9h+') outdoors = 'Indoors';
+              else if (work_bucket === '8–9h') outdoors = i % 4 === 1 ? 'Indoors' : '<15m';
+              else if (movement === 2) outdoors = '<2h';
+              else outdoors = '<30m';
+
+              if (sleep === '<6h' || (work_bucket === '8–9h' && outdoors === 'Indoors')) energy = 1;
+              else if ((sleep === '7-8h' || sleep === '8h+') && (outdoors === '<2h' || outdoors === '2h+')) energy = 3;
+              else energy = 2;
             }
           }
 
@@ -1753,6 +2063,8 @@
             commute,
             work_bucket,
             work_hours,
+            sleep,
+            outdoors,
             energy,
             updatedAt: nowIso
           };
@@ -1771,9 +2083,11 @@
           showToast('No data to export');
           return;
         }
-        const header = 'date,movement,work_bucket,work_hours,place,commute,energy';
+        const header = 'date,movement,work_bucket,work_hours,place,commute,sleep,outdoors,energy';
         const rows = keys.map((k) => {
           const e = entries[k];
+          const slp = normalizeSleep(e.sleep);
+          const out = normalizeOutdoors(e.outdoors);
           return [
             e.date,
             e.movement ?? '',
@@ -1781,6 +2095,8 @@
             e.work_hours ?? '',
             e.place ?? '',
             e.commute ?? '',
+            slp ?? '',
+            out ?? '',
             e.energy ?? ''
           ].join(',');
         });
@@ -1801,31 +2117,71 @@
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const text = String(ev.target.result || '').trim();
+            const text = String(ev.target.result || '').replace(/^\uFEFF/, '').trim();
             const lines = text.split(/\r?\n/).filter(Boolean);
             if (lines.length < 2) {
               showToast('CSV appears empty');
               return;
             }
+            const headerCols = lines[0].split(',').map((s) => s.trim().toLowerCase());
+            const hasHeader = headerCols.includes('date');
+            const colMap = hasHeader
+              ? {
+                  date: headerCols.indexOf('date'),
+                  movement: headerCols.indexOf('movement'),
+                  work_bucket: headerCols.indexOf('work_bucket'),
+                  work_hours: headerCols.indexOf('work_hours'),
+                  place: headerCols.indexOf('place'),
+                  commute: headerCols.indexOf('commute'),
+                  sleep: headerCols.indexOf('sleep'),
+                  outdoors: headerCols.indexOf('outdoors'),
+                  energy: headerCols.indexOf('energy')
+                }
+              : null;
+
+            const readCol = (cols, field, legacyIdx, newIdx) => {
+              const idx = colMap
+                ? colMap[field]
+                : (cols.length >= 9 ? newIdx : legacyIdx);
+              if (idx < 0 || idx >= cols.length) return '';
+              return cols[idx];
+            };
+
             const nowIso = new Date().toISOString();
             let count = 0;
             for (let i = 1; i < lines.length; i++) {
               const cols = lines[i].split(',').map((s) => s.trim());
-              const date = cols[0];
+              const date = readCol(cols, 'date', 0, 0);
               if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
 
-              const hrs = cols[3] !== '' && cols[3] !== undefined ? parseFloat(cols[3]) : null;
+              const rawMove = readCol(cols, 'movement', 1, 1);
+              const parsedMove = rawMove !== '' ? Number(rawMove) : null;
+              const validMove = parsedMove !== null && !isNaN(parsedMove) ? parsedMove : null;
+
+              const rawBucket = readCol(cols, 'work_bucket', 2, 2);
+              const rawHrs = readCol(cols, 'work_hours', 3, 3);
+              const hrs = rawHrs !== '' ? parseFloat(rawHrs) : null;
               const validHrs = hrs !== null && !isNaN(hrs) ? hrs : null;
-              const bucket = cols[2] || (validHrs !== null ? hoursToBucket(validHrs) : null);
+              const bucket = rawBucket || (validHrs !== null ? hoursToBucket(validHrs) : null);
+
+              const rawPlace = readCol(cols, 'place', 4, 4);
+              const rawCommute = readCol(cols, 'commute', 5, 5);
+              const rawSleep = readCol(cols, 'sleep', -1, 6);
+              const rawOutdoors = readCol(cols, 'outdoors', -1, 7);
+              const rawEnergy = readCol(cols, 'energy', 6, 8);
+              const parsedEnergy = rawEnergy !== '' ? Number(rawEnergy) : null;
+              const validEnergy = parsedEnergy !== null && !isNaN(parsedEnergy) ? parsedEnergy : null;
 
               entries[date] = {
                 date,
-                movement: cols[1] !== '' && cols[1] !== undefined ? Number(cols[1]) : null,
+                movement: validMove,
                 work_bucket: bucket,
                 work_hours: validHrs,
-                place: cols[4] || null,
-                commute: cols[5] || null,
-                energy: cols[6] !== '' && cols[6] !== undefined ? Number(cols[6]) : null,
+                place: rawPlace || null,
+                commute: rawCommute || null,
+                sleep: normalizeSleep(rawSleep),
+                outdoors: normalizeOutdoors(rawOutdoors),
+                energy: validEnergy,
                 updatedAt: nowIso
               };
               count++;
