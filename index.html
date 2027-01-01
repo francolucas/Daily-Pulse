@@ -337,7 +337,7 @@
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
             <span class="text-xs font-bold uppercase tracking-wider text-ink">2. Movement</span>
-            <span class="text-[11px] font-medium text-muted tabular-nums">0 / 1 / 2</span>
+            <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="movement">
             <button type="button" data-val="0" class="seg-btn py-2.5 px-2 border border-line rounded-lg text-center bg-paper text-ink">
@@ -355,10 +355,10 @@
           </div>
         </div>
 
-        <!-- 3. Outdoors / Daylight -->
+        <!-- 3. Outdoors -->
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-ink">3. Outdoors / Daylight</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">3. Outdoors</span>
             <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
           </div>
           <div class="grid grid-cols-5 gap-1.5" data-field="outdoors">
@@ -384,7 +384,7 @@
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
             <span class="text-xs font-bold uppercase tracking-wider text-ink">4. Place of Work</span>
-            <span class="text-[11px] font-medium text-muted">Auto-defaults</span>
+            <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="place">
             <button type="button" data-val="Home" class="seg-btn py-2.5 px-2 border border-line rounded-lg text-center text-xs font-semibold bg-paper text-ink">
@@ -403,7 +403,7 @@
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
             <span class="text-xs font-bold uppercase tracking-wider text-ink">5. Commute Mode</span>
-            <span class="text-[11px] font-medium text-muted">Mode</span>
+            <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="commute">
             <button type="button" data-val="Bike" class="seg-btn py-2.5 px-2 border border-line rounded-lg text-center text-xs font-semibold bg-paper text-ink">
@@ -422,7 +422,7 @@
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
             <span class="text-xs font-bold uppercase tracking-wider text-ink">6. Work Load</span>
-            <span class="text-[11px] font-medium text-muted">Bucket or Exact Hrs</span>
+            <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
           </div>
           <div class="grid grid-cols-5 gap-1.5" data-field="work_bucket">
             <button type="button" data-val="Off" class="seg-btn py-2.5 px-1 border border-line rounded-lg text-center text-xs font-semibold bg-paper text-ink tabular-nums">
@@ -465,7 +465,7 @@
         <div class="border border-line rounded-xl p-3.5 bg-paper">
           <div class="flex items-baseline justify-between mb-2.5">
             <span class="text-xs font-bold uppercase tracking-wider text-ink">7. Mood &amp; Energy</span>
-            <span class="text-[11px] font-medium text-muted tabular-nums">1 / 2 / 3</span>
+            <span class="text-[11px] font-medium text-muted">Tap again to clear</span>
           </div>
           <div class="grid grid-cols-3 gap-2" data-field="energy">
             <button type="button" data-val="1" class="seg-btn py-2.5 px-2 border border-line rounded-lg text-center bg-paper text-ink">
@@ -599,7 +599,7 @@
           <!-- Outdoors Heatmap -->
           <div>
             <div class="flex items-center justify-between mb-1.5 flex-wrap gap-1">
-              <span class="text-[11px] font-semibold text-ink">Outdoors / Daylight</span>
+              <span class="text-[11px] font-semibold text-ink">Outdoors</span>
               <span class="text-[10px] text-muted inline-flex items-center gap-1.5 tabular-nums">
                 <i class="inline-block w-2.5 h-2.5 border border-line bg-out0"></i>In
                 <i class="inline-block w-2.5 h-2.5 border border-line bg-out1"></i>&lt;15m
@@ -1482,16 +1482,20 @@
             const entry = getOrCreateEntry(currentDate);
             const val = (field === 'movement' || field === 'energy') ? Number(rawVal) : rawVal;
 
+            let cleared = false;
             if (field === 'sleep') {
-              entry.sleep = normalizeSleep(entry.sleep) === val ? null : val;
+              cleared = normalizeSleep(entry.sleep) === val;
+              entry.sleep = cleared ? null : val;
             } else if (field === 'outdoors') {
-              entry.outdoors = normalizeOutdoors(entry.outdoors) === val ? null : val;
+              cleared = normalizeOutdoors(entry.outdoors) === val;
+              entry.outdoors = cleared ? null : val;
             } else {
-              entry[field] = val;
+              cleared = entry[field] === val;
+              entry[field] = cleared ? null : val;
             }
 
-            // Smart auto-defaults for Place of Work
-            if (field === 'place') {
+            // Smart auto-defaults for Place of Work (only when selecting, not clearing)
+            if (field === 'place' && !cleared) {
               if (val === 'Home') {
                 entry.commute = 'None';
               } else if (val === 'Off') {
